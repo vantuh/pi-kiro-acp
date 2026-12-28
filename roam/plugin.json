@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "vantuh.kiro-acp",
+	"version": "0.1.0",
+	"title": "Kiro ACP",
+	"icon": "terminal",
+	"description": "Kiro's models as a model provider, driven over `kiro-cli acp` on this machine by the local pi-kiro-acp package: Kiro sees the session's own tools, never its built-ins, and keeps its own sign-in.",
+	"requires": ["pi.providers", "pi.harness"]
+}

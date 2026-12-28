@@ -73,8 +73,8 @@ Restart pi, then pick a `kiro-acp` model with `/model`.
 The package exports a native pi-ai `Provider` with its own Kiro ACP runtime.
 Hosts that register the provider import the built subpath, `dist/*.js` with its
 declarations, so its `@earendil-works/pi-ai` is the host's single instance; run
-`npm run build` in the checkout before installing it that way. Pi and Pi Pocket
-load the TypeScript source instead.
+`npm run build` in the checkout before installing it that way. Pi, Pi Roam and Pi
+Pocket load the TypeScript source instead.
 
 ```ts
 import { createModels } from '@earendil-works/pi-ai';
@@ -115,6 +115,13 @@ Persistence, recovery, cancellation, tools, and usage work for native consumers
 too. Commands, the usage footer, and Pi session hooks (`context`, `message_end`,
 `session_start`, `session_shutdown`) are host-adapter features and apply only
 when the package runs as a Pi extension.
+
+## Pi Roam
+
+[`roam/`](roam/) is a Pi Roam plugin that offers Kiro as a model provider. It
+needs Pi Roam 1.10 or newer. Run `npm install` in a checkout, then add the
+checkout's full path under Plugins → Add plugin. See its
+[README](roam/README.md).
 
 ## Pi Pocket 0.20
 
@@ -276,7 +283,7 @@ Pi loads `src/index.ts` directly. `npm run build` emits `dist/` for the
 ```sh
 npm ci                           # install locked dependencies
 npm run build                    # tsc -p tsconfig.build.json (emits, no type check)
-npm run typecheck                # tsc over src with strict checks on
+npm run typecheck                # tsc over src and roam with strict checks on
 npm test                         # build, then vitest run over test/*.test.ts
 npm test -- test/usage.test.ts   # selected tests
 npm run lint                     # oxlint (warnings fail)
@@ -286,7 +293,7 @@ npm run check                    # lint + format:check + typecheck + test
 ```
 
 The tests import pi's packages from the local `node_modules`, which npm fills in
-from the `peerDependencies` — no global pi install is needed. Tests need an
+from `package.json` — no global pi install is needed. Tests need an
 authenticated `kiro-cli` on PATH. Files spawn real CLI processes, so Vitest runs
 them one at a time.
 
