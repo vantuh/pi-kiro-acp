@@ -1,8 +1,5 @@
 # 0003 — Showing the tool calls Kiro rejects itself
 
-> **Pi copy** of this history. Identity and the sibling Oh My Pi tree:
-> [README.md](../../README.md).
-
 Status: accepted (2026-10)
 Extends: [0001 — In-process HTTP MCP tool transport](0001-in-process-http-mcp-tool-transport.md)
 

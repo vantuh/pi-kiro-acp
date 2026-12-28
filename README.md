@@ -192,12 +192,6 @@ Live end-to-end probes need an authenticated `kiro-cli`. See the
 - [ADR 0002: surviving Kiro's MCP tool-call deadline](docs/adr/0002-surviving-kiro-mcp-tool-call-deadline.md)
 - [Debug logging](docs/DEBUG-LOGGING.md)
 
-### Pi vs Oh My Pi
-
-This repository is the **pi** build. An Oh My Pi (`omp`) copy lives in a separate
-dotfiles tree and has diverged; changes here do not reach it. The omp copy reads
-`~/.omp/agent/kiro-acp.json` and namespaces its log, persistence, and scratch dirs.
-
 ## License
 
 [MIT](LICENSE)

@@ -1,10 +1,5 @@
 # kiro-acp Debug Logging
 
-> **Pi copy.** Source and identity: [README.md](../README.md).
-> Do not edit `home/dot_omp/private_agent/extensions/kiro-acp` for Pi work.
-> The Oh My Pi copy uses `$TMPDIR/omp-kiro-acp-debug.log` and
-> `~/.omp/agent/kiro-acp.json`.
-
 ## Log Files
 
 One folder per local day, one file per session, in a directory under Node `os.tmpdir()` (not always `/tmp` on macOS):
