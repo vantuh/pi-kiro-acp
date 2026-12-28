@@ -1,5 +1,5 @@
-// Test: the provider subpath imports in plain Node from its built output, and
-// the pi entry point from source the loader strips.
+// Test: the pi entry point imports in plain Node, from source whose types Node
+// strips.
 // Run: npm test -- test/node-import.test.ts
 
 import { execFileSync } from 'node:child_process';
@@ -8,18 +8,15 @@ import { test } from 'vitest';
 
 import { assert } from './support.ts';
 
-test('the provider subpath imports in plain Node', () => {
+test('the pi entry point imports in plain Node', () => {
   const output = execFileSync(
     process.execPath,
     [
       '--input-type=module',
       '-e',
-      "Promise.all([import('@vantuh/pi-kiro-acp/provider'), import('@vantuh/pi-kiro-acp')]).then(([provider, root]) => console.log(typeof provider.createKiroAcpProvider, typeof root.default))",
+      "import('@vantuh/pi-kiro-acp').then((root) => console.log(typeof root.default))",
     ],
     { cwd: process.cwd(), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
   );
-  assert(
-    output.trim() === 'function function',
-    'plain Node imports the provider and root exports',
-  );
+  assert(output.trim() === 'function', 'plain Node imports the root export');
 });

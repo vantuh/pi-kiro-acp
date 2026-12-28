@@ -9,22 +9,15 @@
   "files": [
     "src",
     "roam",
-    "dist",
     "README.md",
     "LICENSE"
   ],
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
-    "./provider": {
-      "types": "./dist/provider.d.ts",
-      "import": "./dist/provider.js"
-    }
+    ".": "./src/index.ts"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "typecheck": "tsc -p tsconfig.build.json --noEmit --noCheck false && tsc -p tsconfig.json",
-    "pretest": "npm run build",
+    "typecheck": "tsc -p tsconfig.src.json && tsc -p tsconfig.json",
     "test": "vitest run",
     "lint": "oxlint --deny-warnings",
     "format": "oxfmt --write .",
