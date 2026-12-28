@@ -26,14 +26,26 @@ import {
   ModelsRefreshedAt,
   messages as providersMessages,
 } from '@earendil-works/pi-roam/v1/providers';
-import { getSupportedThinkingLevels } from '@earendil-works/pi-roam/v1/server';
+import {
+  createAssistantMessageEventStream,
+  getCurrentSystemPrompt,
+  getCurrentTools,
+  getSupportedThinkingLevels,
+} from '@earendil-works/pi-roam/v1/server';
 import {
   ModelRows,
   modelRows,
 } from '@earendil-works/pi-roam/v1/server/providers';
 
+import { usePiAi } from '../src/pi-ai.ts';
 import { createKiroAcpProvider } from '../src/provider.ts';
 import { kiroPlugin } from './plugin.ts';
+
+usePiAi({
+  createAssistantMessageEventStream,
+  getCurrentSystemPrompt,
+  getCurrentTools,
+});
 
 /** The catalog's one row: the models as pi-ai defines them (plain JSON) and when `kiro-cli` listed them. */
 const Catalog = kiroPlugin.table('catalog', {

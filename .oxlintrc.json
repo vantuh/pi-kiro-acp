@@ -21,5 +21,25 @@
       }
     ]
   },
+  "overrides": [
+    {
+      "files": ["src/**/*.ts"],
+      "excludeFiles": ["src/pi-host.ts"],
+      "rules": {
+        "typescript/no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@earendil-works/pi-ai",
+                "message": "Import the function from src/pi-ai.ts: Pi Roam cannot build this import.",
+                "allowTypeImports": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
   "ignorePatterns": ["**/node_modules/**"]
 }

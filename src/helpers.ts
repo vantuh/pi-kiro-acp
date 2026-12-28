@@ -1,4 +1,3 @@
-import { getCurrentSystemPrompt } from '@earendil-works/pi-ai';
 import type {
   AssistantMessage,
   Context,
@@ -7,6 +6,7 @@ import type {
   TranscriptContext,
 } from '@earendil-works/pi-ai';
 
+import { getCurrentSystemPrompt } from './pi-ai.ts';
 import type {
   SessionMetadata,
   ToolResultContentBlock,

@@ -13,17 +13,29 @@ import {
   type Provider,
 } from '@earendil-works/pi-roam/v1';
 import {
+  createAssistantMessageEventStream,
+  getCurrentSystemPrompt,
+  getCurrentTools,
+} from '@earendil-works/pi-roam/v1/worker';
+import {
   SessionSettings,
   thingHarness,
 } from '@earendil-works/pi-roam/v1/worker/harness';
 import { ModelProviderCode } from '@earendil-works/pi-roam/v1/worker/providers';
 
+import { usePiAi } from '../src/pi-ai.ts';
 import {
   createKiroAcpProvider,
   type KiroAcpProvider,
 } from '../src/provider.ts';
 import { KiroModels } from './contract.ts';
 import { kiroPlugin } from './plugin.ts';
+
+usePiAi({
+  createAssistantMessageEventStream,
+  getCurrentSystemPrompt,
+  getCurrentTools,
+});
 
 export default defineFacet((host, self) => {
   thingHarness(self, KiroModels);

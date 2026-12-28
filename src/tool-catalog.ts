@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto';
 
-import { getCurrentTools, type TranscriptContext } from '@earendil-works/pi-ai';
+import type { TranscriptContext } from '@earendil-works/pi-ai';
 
 import { stableValue } from './helpers.ts';
+import { getCurrentTools } from './pi-ai.ts';
 
 export interface PiToolMetadata {
   name: string;

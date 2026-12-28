@@ -1,11 +1,8 @@
-import {
-  type AssistantMessageEventStream,
-  type Model,
-  type SimpleStreamOptions,
-  type TranscriptContext,
-  createAssistantMessageEventStream,
-  getCurrentSystemPrompt,
-  getCurrentTools,
+import type {
+  AssistantMessageEventStream,
+  Model,
+  SimpleStreamOptions,
+  TranscriptContext,
 } from '@earendil-works/pi-ai';
 
 import {
@@ -26,6 +23,11 @@ import {
 } from './meta-tool-call.ts';
 import { tagKiroContextOverflow } from './overflow.ts';
 import { kiroToolIdentity } from './permissions.ts';
+import {
+  createAssistantMessageEventStream,
+  getCurrentSystemPrompt,
+  getCurrentTools,
+} from './pi-ai.ts';
 import { SessionManager } from './session-manager.ts';
 import {
   clearPersistedKiroSession,

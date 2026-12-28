@@ -5,8 +5,11 @@ What it does for people is in `README.md`.
 - **The work is in the package's provider** (`../src/provider.ts`), driven over `kiro-cli acp`. Kiro sees the session's
   own tools over the package's in-process MCP server, never its built-ins. The provider's id is `kiro-acp`.
 - **It imports `../src/` by relative path**, so Pi Roam bundles the TypeScript source: no build step, and an Apply
-  takes a change to `src/` too. For that the repository's `package.json` lists the plugin in `chord.plugins` and has
-  `@earendil-works/pi-ai` in `dependencies`: Roam's build refuses a package that is only a peer.
+  takes a change to `src/` too. For that the repository's `package.json` lists the plugin in `chord.plugins`.
+- **pi-ai is the host's.** Roam's build refuses a runtime import of a package that isn't in `dependencies`, and pi warns
+  about `@earendil-works/pi-ai` there. So `src/` takes its few functions from `../src/pi-ai.ts`, and each host sets them
+  with `usePiAi`: `worker.ts` and `catalog.ts` from Roam's API, `../src/pi-host.ts` for pi. Another function is added
+  in all four; type imports stay direct.
 - **Check** with `npm run typecheck` (it covers `roam/`) and `npx pi-roam plugin check .` (Node 26.15.1 or newer).
   Neither builds the plugin: only a Pi loading it does.
 - **The catalog** (`catalog.ts`) is one per Pi: the server starts a `kiro-cli acp`, asks a new session for its models and

@@ -1,19 +1,19 @@
-import {
-  type Api,
-  type AssistantMessageEventStream,
-  type Model,
-  type Provider,
-  type RefreshModelsContext,
-  type SimpleStreamOptions,
-  type StreamOptions,
-  type TranscriptContext,
-  createAssistantMessageEventStream,
+import type {
+  Api,
+  AssistantMessageEventStream,
+  Model,
+  Provider,
+  RefreshModelsContext,
+  SimpleStreamOptions,
+  StreamOptions,
+  TranscriptContext,
 } from '@earendil-works/pi-ai';
 
 import { createOutputMessage } from './helpers.ts';
 import { discoverKiroModels } from './models/discovery.ts';
 import { KIRO_MODELS, type KiroModelConfig } from './models/fallback.ts';
 import { KIRO_ACP_PROVIDER, tagKiroContextOverflow } from './overflow.ts';
+import { createAssistantMessageEventStream } from './pi-ai.ts';
 import { SessionManager, type KiroStreamOptions } from './session-manager.ts';
 import { streamKiroAcp } from './stream.ts';
 

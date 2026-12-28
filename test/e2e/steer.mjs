@@ -77,6 +77,7 @@ const PROJECT = join(ROOT, 'project');
 mkdirSync(PROJECT, { recursive: true });
 process.env.XDG_DATA_HOME = join(ROOT, 'data');
 process.env.PI_KIRO_ACP_AGENT_ENGINE = engine;
+await import('../../src/pi-host.ts');
 const { SessionManager } = await import('../../src/session-manager.ts');
 const { streamKiroAcp } = await import('../../src/stream.ts');
 const { buildSteerRule, sumMeteringCredits } =

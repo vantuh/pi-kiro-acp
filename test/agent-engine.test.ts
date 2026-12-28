@@ -381,6 +381,8 @@ test('a v3 turn streams text and telemetry through the real stream path', async 
   setEnv('PI_KIRO_ACP_AGENT_ENGINE', 'v3');
   vi.resetModules();
   try {
+    // The reset dropped the pi-ai that vitest's setup file gave.
+    await import('../src/pi-host.ts');
     const { SessionManager } = await import('../src/session-manager.ts');
     const { streamKiroAcp } = await import('../src/stream.ts');
     const manager = new SessionManager();
