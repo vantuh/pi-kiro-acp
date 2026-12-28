@@ -19,8 +19,7 @@
     "./provider": {
       "types": "./dist/provider.d.ts",
       "import": "./dist/provider.js"
-    },
-    "./pocket": "./src/pocket.ts"
+    }
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
