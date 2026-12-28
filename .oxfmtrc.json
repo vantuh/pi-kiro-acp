@@ -3,16 +3,5 @@
   "printWidth": 80,
   "singleQuote": true,
   "sortImports": true,
-  "ignorePatterns": ["**/*.md"],
-  "overrides": [
-    {
-      "files": ["roam/**"],
-      "options": {
-        "useTabs": true,
-        "singleQuote": false,
-        "printWidth": 120,
-        "sortImports": false
-      }
-    }
-  ]
+  "ignorePatterns": ["**/*.md"]
 }
